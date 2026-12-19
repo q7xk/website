@@ -140,7 +140,7 @@ canvas { display: block; position: fixed; inset: 0; }
     transform: translate(-50%, 0) scale(1);
 }
 
-/* Ana sayfa bannerları (Keep Android Open + KDE). En üstte sabit durur. */
+/* Ana sayfa bannerı (KDE). En üstte sabit durur. */
 .banners {
     position: fixed;
     top: 0;
