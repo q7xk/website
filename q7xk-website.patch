@@ -1,0 +1,334 @@
+From 4d1f11485b5558aa4a764a9f1cea7b232c6040ca Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 19:56:49 +0000
+Subject: [PATCH] Add GitHub/GitLab footer, home banners and social links
+
+- footer with GitHub and GitLab logos on index, projects, social and 404
+  (SiteFooter.astro component for the Astro versions)
+- GitHub and GitLab rows on the Social Links page
+- KDE year-end fundraiser banner and Keep Android Open countdown banner
+  on the landing page
+---
+ 404.astro        |  3 +++
+ 404.html         |  9 +++++++
+ SiteFooter.astro | 21 +++++++++++++++
+ index.astro      | 16 ++++++++++++
+ index.html       | 15 +++++++++++
+ projects.astro   |  3 +++
+ projects.html    |  8 ++++++
+ social.astro     |  5 ++++
+ social.html      | 15 +++++++++++
+ style.css        | 66 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 10 files changed, 161 insertions(+)
+ create mode 100644 SiteFooter.astro
+
+diff --git a/404.astro b/404.astro
+index c4ed719..0e5d8a4 100644
+--- a/404.astro
++++ b/404.astro
+@@ -1,6 +1,7 @@
+ ---
+ import "./style.css";
+ import "./terminal.css";
++import SiteFooter from "./SiteFooter.astro";
+ 
+ const code = "404";
+ ---
+@@ -34,6 +35,8 @@ const code = "404";
+       </p>
+     </div>
+ 
++    <SiteFooter fixed />
++
+     <script>
+       const p = location.pathname;
+       if (p && p !== "/") {
+diff --git a/404.html b/404.html
+index e7e109b..4f1eac3 100644
+--- a/404.html
++++ b/404.html
+@@ -34,6 +34,15 @@
+             document.getElementById('what').textContent = p.length > 40 ? p.slice(0, 40) + '...' : p;
+         }
+     </script>
++    <footer class="site-foot site-foot--fixed">
++        <a href="https://github.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
++            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
++        </a>
++        <a href="https://gitlab.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
++            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.9 2.6 15.9 0.5 9.6 4.1 1 7.6 7.7H16.4L19.9 1 23.5 9.6 21.4 15.9Z"/><path class="cut" d="M7.6 7.7 12 22.9 16.4 7.7"/></svg>
++        </a>
++    </footer>
++
+     <script src="/script.js" defer></script>
+     <script src="/terminal.js" defer></script>
+ </body>
+diff --git a/SiteFooter.astro b/SiteFooter.astro
+new file mode 100644
+index 0000000..7af067d
+--- /dev/null
++++ b/SiteFooter.astro
+@@ -0,0 +1,21 @@
++---
++interface Props {
++  fixed?: boolean;
++}
++
++const { fixed = false } = Astro.props;
++---
++
++<footer class:list={["site-foot", { "site-foot--fixed": fixed }]}>
++  <a href="https://github.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
++    <svg viewBox="0 0 16 16" aria-hidden="true">
++      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
++    </svg>
++  </a>
++  <a href="https://gitlab.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
++    <svg viewBox="0 0 24 24" aria-hidden="true">
++      <path d="M12 22.9 2.6 15.9 0.5 9.6 4.1 1 7.6 7.7H16.4L19.9 1 23.5 9.6 21.4 15.9Z"></path>
++      <path class="cut" d="M7.6 7.7 12 22.9 16.4 7.7"></path>
++    </svg>
++  </a>
++</footer>
+diff --git a/index.astro b/index.astro
+index c16dfdf..44fde6c 100644
+--- a/index.astro
++++ b/index.astro
+@@ -1,6 +1,7 @@
+ ---
+ import "./style.css";
+ import "./terminal.css";
++import SiteFooter from "./SiteFooter.astro";
+ 
+ const title = "q7xk";
+ ---
+@@ -34,6 +35,20 @@ const title = "q7xk";
+       </p>
+     </div>
+ 
++    <div class="banners">
++      <div id="kao-banner"></div>
++      <a
++        class="banner"
++        href="https://kde.org/fundraisers/yearend2026"
++        target="_blank"
++        rel="noopener noreferrer"
++      >
++        KDE'nin önümüzdeki 30 yılını fonlamaya yardımcı olun!
++      </a>
++    </div>
++
++    <SiteFooter fixed />
++
+     <script>
+       import { hexToRgb } from "./wave.ts";
+ 
+@@ -100,5 +115,6 @@ const title = "q7xk";
+       }
+     </script>
+     <script src="./terminal.js"></script>
++    <script is:inline src="https://keepandroidopen.org/banner.js?id=kao-banner"></script>
+   </body>
+ </html>
+diff --git a/index.html b/index.html
+index 9edf1d4..6f82bd9 100644
+--- a/index.html
++++ b/index.html
+@@ -27,7 +27,22 @@
+         </p>
+     </div>
+ 
++    <div class="banners">
++        <div id="kao-banner"></div>
++        <a class="banner" href="https://kde.org/fundraisers/yearend2026" target="_blank" rel="noopener noreferrer">KDE'nin önümüzdeki 30 yılını fonlamaya yardımcı olun!</a>
++    </div>
++
++    <footer class="site-foot site-foot--fixed">
++        <a href="https://github.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
++            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
++        </a>
++        <a href="https://gitlab.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
++            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.9 2.6 15.9 0.5 9.6 4.1 1 7.6 7.7H16.4L19.9 1 23.5 9.6 21.4 15.9Z"/><path class="cut" d="M7.6 7.7 12 22.9 16.4 7.7"/></svg>
++        </a>
++    </footer>
++
+     <script src="script.js" defer></script>
+     <script src="terminal.js" defer></script>
++    <script src="https://keepandroidopen.org/banner.js?id=kao-banner"></script>
+ </body>
+ </html>
+diff --git a/projects.astro b/projects.astro
+index 6db1166..7006522 100644
+--- a/projects.astro
++++ b/projects.astro
+@@ -2,6 +2,7 @@
+ import "./style.css";
+ import "./projects.css";
+ import "./terminal.css";
++import SiteFooter from "./SiteFooter.astro";
+ 
+ interface Fact {
+   lead?: { label: string; href: string };
+@@ -105,6 +106,8 @@ const title = "My Projects";
+           </article>
+         ))}
+       </div>
++
++      <SiteFooter />
+     </main>
+ 
+     <script src="./script.js"></script>
+diff --git a/projects.html b/projects.html
+index d725818..b899ac9 100644
+--- a/projects.html
++++ b/projects.html
+@@ -60,6 +60,14 @@
+                 </div>
+             </article>
+         </div>
++        <footer class="site-foot">
++            <a href="https://github.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
++                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
++            </a>
++            <a href="https://gitlab.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
++                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.9 2.6 15.9 0.5 9.6 4.1 1 7.6 7.7H16.4L19.9 1 23.5 9.6 21.4 15.9Z"/><path class="cut" d="M7.6 7.7 12 22.9 16.4 7.7"/></svg>
++            </a>
++        </footer>
+     </main>
+ 
+     <script src="script.js" defer></script>
+diff --git a/social.astro b/social.astro
+index dc9e5dd..e46d948 100644
+--- a/social.astro
++++ b/social.astro
+@@ -2,6 +2,7 @@
+ import "./style.css";
+ import "./social.css";
+ import "./terminal.css";
++import SiteFooter from "./SiteFooter.astro";
+ 
+ interface Social {
+   label: string;
+@@ -16,6 +17,8 @@ const socials: Social[] = [
+   { label: "Element", value: "@q7xk:matrix.org", href: "https://matrix.to/#/@q7xk:matrix.org" },
+   { label: "Minecraft", value: "q7xkk.1", href: "https://namemc.com/profile/q7xkk.1" },
+   { label: "Mail", value: "q7xk@proton.me", href: "mailto:q7xk@proton.me" },
++  { label: "GitHub", value: "github.com/q7xk", href: "https://github.com/q7xk" },
++  { label: "GitLab", value: "gitlab.com/q7xk", href: "https://gitlab.com/q7xk" },
+ ];
+ 
+ const title = "Find me elsewhere:";
+@@ -64,6 +67,8 @@ const title = "Find me elsewhere:";
+           ))}
+         </dl>
+       </div>
++
++      <SiteFooter />
+     </main>
+ 
+     <script src="./script.js"></script>
+diff --git a/social.html b/social.html
+index ccee6ec..55938d0 100644
+--- a/social.html
++++ b/social.html
+@@ -39,8 +39,23 @@
+ 
+                 <dt>Mail</dt>
+                 <dd><a href="mailto:q7xk@proton.me">q7xk@proton.me</a></dd>
++
++                <dt>GitHub</dt>
++                <dd><a href="https://github.com/q7xk" target="_blank" rel="noopener noreferrer">github.com/q7xk</a></dd>
++
++                <dt>GitLab</dt>
++                <dd><a href="https://gitlab.com/q7xk" target="_blank" rel="noopener noreferrer">gitlab.com/q7xk</a></dd>
+             </dl>
+         </div>
++
++        <footer class="site-foot">
++            <a href="https://github.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
++                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
++            </a>
++            <a href="https://gitlab.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
++                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.9 2.6 15.9 0.5 9.6 4.1 1 7.6 7.7H16.4L19.9 1 23.5 9.6 21.4 15.9Z"/><path class="cut" d="M7.6 7.7 12 22.9 16.4 7.7"/></svg>
++            </a>
++        </footer>
+     </main>
+ 
+     <script src="script.js" defer></script>
+diff --git a/style.css b/style.css
+index d194244..b5e9f99 100644
+--- a/style.css
++++ b/style.css
+@@ -139,3 +139,69 @@ canvas { display: block; position: fixed; inset: 0; }
+     opacity: 1;
+     transform: translate(-50%, 0) scale(1);
+ }
++
++/* Ana sayfa bannerları (Keep Android Open + KDE). En üstte sabit durur. */
++.banners {
++    position: fixed;
++    top: 0;
++    left: 0;
++    right: 0;
++    z-index: 3;
++    padding-top: env(safe-area-inset-top, 0px);
++}
++.banner {
++    display: block;
++    padding: 0.45rem 1rem;
++    text-align: center;
++    background: #1c1c1e;
++    border-bottom: 2px solid #3a3a3d;
++    font-family: 'VT323', monospace;
++    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
++    line-height: 1.3;
++    color: var(--text-white);
++    text-decoration: underline;
++    text-decoration-color: transparent;
++    text-underline-offset: 4px;
++    transition: background 0.2s steps(3), text-decoration-color 0.2s steps(3);
++}
++.banner:hover, .banner:focus-visible {
++    background: #26262a;
++    text-decoration-color: var(--text-white);
++}
++
++/* GitHub / GitLab logoları. Easter egg sayfalarında kullanılmaz. */
++.site-foot {
++    display: flex;
++    justify-content: center;
++    gap: 1.6rem;
++    padding-top: 2.5rem;
++}
++.site-foot a {
++    display: inline-flex;
++    color: var(--text-gray);
++    opacity: 0.8;
++    filter: drop-shadow(0 0 6px rgba(20, 20, 20, 0.9));
++    transition: color 0.2s steps(3), opacity 0.2s steps(3), transform 0.2s steps(3);
++}
++.site-foot a:hover, .site-foot a:focus-visible {
++    color: var(--text-white);
++    opacity: 1;
++    transform: translateY(-2px);
++}
++.site-foot svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
++.site-foot .cut {
++    fill: none;
++    stroke: var(--bg-color);
++    stroke-width: 0.9;
++    stroke-linejoin: round;
++    stroke-linecap: round;
++}
++/* tek ekranlık sayfalarda (ana sayfa, 404) en altta sabit durur */
++.site-foot--fixed {
++    position: fixed;
++    left: 0;
++    right: 0;
++    bottom: 0;
++    z-index: 2;
++    padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 1.4rem);
++}
+-- 
+2.43.0
+

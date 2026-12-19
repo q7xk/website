@@ -2,6 +2,7 @@
 import "./style.css";
 import "./social.css";
 import "./terminal.css";
+import SiteFooter from "./SiteFooter.astro";
 
 interface Social {
   label: string;
@@ -16,6 +17,8 @@ const socials: Social[] = [
   { label: "Element", value: "@q7xk:matrix.org", href: "https://matrix.to/#/@q7xk:matrix.org" },
   { label: "Minecraft", value: "q7xkk.1", href: "https://namemc.com/profile/q7xkk.1" },
   { label: "Mail", value: "q7xk@proton.me", href: "mailto:q7xk@proton.me" },
+  { label: "GitHub", value: "github.com/q7xk", href: "https://github.com/q7xk" },
+  { label: "GitLab", value: "gitlab.com/q7xk", href: "https://gitlab.com/q7xk" },
 ];
 
 const title = "Find me elsewhere:";
@@ -64,6 +67,8 @@ const title = "Find me elsewhere:";
           ))}
         </dl>
       </div>
+
+      <SiteFooter />
     </main>
 
     <script src="./script.js"></script>

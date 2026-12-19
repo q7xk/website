@@ -1,6 +1,7 @@
 ---
 import "./style.css";
 import "./terminal.css";
+import SiteFooter from "./SiteFooter.astro";
 
 const code = "404";
 ---
@@ -33,6 +34,8 @@ const code = "404";
         <a href="/" class="link">Back home</a>
       </p>
     </div>
+
+    <SiteFooter fixed />
 
     <script>
       const p = location.pathname;

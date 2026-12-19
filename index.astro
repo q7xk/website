@@ -1,6 +1,7 @@
 ---
 import "./style.css";
 import "./terminal.css";
+import SiteFooter from "./SiteFooter.astro";
 
 const title = "q7xk";
 ---
@@ -33,6 +34,20 @@ const title = "q7xk";
         <a href="https://q7xk.vercel.app/social.html" class="link">Social Links</a><span class="sep">·</span><a href="mailto:q7xk@proton.me" class="link">Email</a><span class="sep">·</span><a href="https://q7xk.vercel.app/projects.html" class="link">Projects</a>
       </p>
     </div>
+
+    <div class="banners">
+      <div id="kao-banner"></div>
+      <a
+        class="banner"
+        href="https://kde.org/fundraisers/yearend2026"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        KDE'nin önümüzdeki 30 yılını fonlamaya yardımcı olun!
+      </a>
+    </div>
+
+    <SiteFooter fixed />
 
     <script>
       import { hexToRgb } from "./wave.ts";
@@ -100,5 +115,6 @@ const title = "q7xk";
       }
     </script>
     <script src="./terminal.js"></script>
+    <script is:inline src="https://keepandroidopen.org/banner.js?id=kao-banner"></script>
   </body>
 </html>

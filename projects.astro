@@ -2,6 +2,7 @@
 import "./style.css";
 import "./projects.css";
 import "./terminal.css";
+import SiteFooter from "./SiteFooter.astro";
 
 interface Fact {
   lead?: { label: string; href: string };
@@ -105,6 +106,8 @@ const title = "My Projects";
           </article>
         ))}
       </div>
+
+      <SiteFooter />
     </main>
 
     <script src="./script.js"></script>

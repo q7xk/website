@@ -139,3 +139,69 @@ canvas { display: block; position: fixed; inset: 0; }
     opacity: 1;
     transform: translate(-50%, 0) scale(1);
 }
+
+/* Ana sayfa bannerları (Keep Android Open + KDE). En üstte sabit durur. */
+.banners {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding-top: env(safe-area-inset-top, 0px);
+}
+.banner {
+    display: block;
+    padding: 0.45rem 1rem;
+    text-align: center;
+    background: #1c1c1e;
+    border-bottom: 2px solid #3a3a3d;
+    font-family: 'VT323', monospace;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    line-height: 1.3;
+    color: var(--text-white);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: background 0.2s steps(3), text-decoration-color 0.2s steps(3);
+}
+.banner:hover, .banner:focus-visible {
+    background: #26262a;
+    text-decoration-color: var(--text-white);
+}
+
+/* GitHub / GitLab logoları. Easter egg sayfalarında kullanılmaz. */
+.site-foot {
+    display: flex;
+    justify-content: center;
+    gap: 1.6rem;
+    padding-top: 2.5rem;
+}
+.site-foot a {
+    display: inline-flex;
+    color: var(--text-gray);
+    opacity: 0.8;
+    filter: drop-shadow(0 0 6px rgba(20, 20, 20, 0.9));
+    transition: color 0.2s steps(3), opacity 0.2s steps(3), transform 0.2s steps(3);
+}
+.site-foot a:hover, .site-foot a:focus-visible {
+    color: var(--text-white);
+    opacity: 1;
+    transform: translateY(-2px);
+}
+.site-foot svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.site-foot .cut {
+    fill: none;
+    stroke: var(--bg-color);
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+/* tek ekranlık sayfalarda (ana sayfa, 404) en altta sabit durur */
+.site-foot--fixed {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 1.4rem);
+}
