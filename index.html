@@ -8,39 +8,142 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="projects.css">
+<link rel="stylesheet" href="social.css">
+<link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="terminal.css">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/292994106?v=4">
 </head>
-<body>
+<body class="home">
     <canvas id="c"></canvas>
     <div class="veil"></div>
-
-    <div class="overlay">
-        <h1 class="name" data-text="q7xk">q7xk</h1>
-        <p class="tagline">
-            somewhere between code and chaos,<br>
-            I build <span class="tooltip-trigger">open-source<span class="tooltip">Given enough eyeballs, all bugs are shallow.</span></span> things, explore new ideas,<br>
-            and believe privacy should be the default.
-        </p>
-        <p class="links">
-            <a href="https://q7xk.vercel.app/social.html" class="link">Social Links</a><span class="sep">·</span><a href="mailto:q7xk@proton.me" class="link">Email</a><span class="sep">·</span><a href="https://q7xk.vercel.app/projects.html" class="link">Projects</a>
-        </p>
-    </div>
-
+ 
+    <div class="record" data-record aria-hidden="true"></div>
+ 
     <div class="banners">
+        <div id="kao-banner"></div>
         <a class="banner" href="https://kde.org/fundraisers/yearend2026" target="_blank" rel="noopener noreferrer">KDE'nin önümüzdeki 30 yılını fonlamaya yardımcı olun!</a>
     </div>
-
-    <footer class="site-foot site-foot--fixed">
-        <a href="https://github.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        </a>
-        <a href="https://gitlab.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.9 2.6 15.9 0.5 9.6 4.1 1 7.6 7.7H16.4L19.9 1 23.5 9.6 21.4 15.9Z"/><path class="cut" d="M7.6 7.7 12 22.9 16.4 7.7"/></svg>
-        </a>
-    </footer>
-
+ 
+    <main class="home-main">
+        <section class="hero">
+            <h1 class="name" data-text="q7xk">q7xk</h1>
+            <p class="tagline">
+                somewhere between code and chaos,<br>
+                I build <span class="tooltip-trigger">open-source<span class="tooltip">Given enough eyeballs, all bugs are shallow.</span></span> things, explore new ideas,<br>
+                and believe privacy should be the default.
+            </p>
+            <p class="links">
+                <a href="#projects" class="link">Projects</a><span class="sep">·</span><a href="#elsewhere" class="link">Social Links</a><span class="sep">·</span><a href="mailto:q7xk@proton.me" class="link">Email</a>
+            </p>
+            <p class="scroll-hint">scroll to spin the record</p>
+        </section>
+ 
+        <section class="block" id="hello">
+            <h2 class="block-title">Hello</h2>
+            <p>I'm q7xk. I build open-source software, explore new ideas, and believe privacy should be the default. My code lives on GitHub and GitLab.</p>
+            <p class="note">The golden record is a nod to Voyager's, launched in 1977 with greetings in 55 languages, 90 minutes of music and 115 images from Earth. This page is my much smaller version.</p>
+        </section>
+ 
+        <section class="block" id="projects">
+            <h2 class="block-title">Projects</h2>
+            <div class="home-cards">
+                <article class="card">
+                    <h2>Q7 Chat</h2>
+                    <p class="desc">A private messenger that runs entirely in the browser. No accounts, no server, and every message disappears after 72 hours.</p>
+                    <ul class="tags">
+                        <li>Next.js</li>
+                        <li>TypeScript</li>
+                        <li>Tailwind CSS</li>
+                        <li>WebRTC</li>
+                    </ul>
+                    <div class="card-links">
+                        <a href="https://github.com/q7xk/q7-chat" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://ms-q7xk.vercel.app" target="_blank" rel="noopener noreferrer">Live</a>
+                    </div>
+                </article>
+ 
+                <article class="card">
+                    <h2>Nexus Linux</h2>
+                    <p class="desc">An independent open-source Linux distribution aiming for a modern, reliable and user-friendly desktop.</p>
+                    <ul class="tags">
+                        <li>Linux</li>
+                        <li>C</li>
+                        <li>Rust</li>
+                        <li>Shell</li>
+                    </ul>
+                    <div class="card-links">
+                        <a href="https://github.com/Nexus-Linux-Official" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </article>
+            </div>
+            <a class="more" href="projects.html">All projects</a>
+        </section>
+ 
+        <section class="block" id="principles">
+            <h2 class="block-title">Principles</h2>
+            <ul class="principles">
+                <li>
+                    <h3>Privacy by default</h3>
+                    <p>Software shouldn't need your data to work. Q7 Chat has no accounts, and its messages disappear after 72 hours.</p>
+                </li>
+                <li>
+                    <h3>Open by default</h3>
+                    <p>Code in the open, so more eyes can find the bugs.</p>
+                </li>
+                <li>
+                    <h3>Curious on purpose</h3>
+                    <p>Try the strange idea first, decide whether it's useful later.</p>
+                </li>
+            </ul>
+        </section>
+ 
+        <section class="block" id="elsewhere">
+            <h2 class="block-title">Find me elsewhere</h2>
+            <div class="social-card">
+                <dl class="socials">
+                    <dt>YouTube</dt>
+                    <dd><a href="https://www.youtube.com/@q7xkk" target="_blank" rel="noopener noreferrer">@q7xkk</a></dd>
+ 
+                    <dt>Instagram</dt>
+                    <dd><a href="https://www.instagram.com/q7xkx/" target="_blank" rel="noopener noreferrer">@q7xkx</a></dd>
+ 
+                    <dt>Fluxer</dt>
+                    <dd>q7#9316</dd>
+ 
+                    <dt>Element</dt>
+                    <dd><a href="https://matrix.to/#/@q7xk:matrix.org" target="_blank" rel="noopener noreferrer">@q7xk:matrix.org</a></dd>
+ 
+                    <dt>Minecraft</dt>
+                    <dd><a href="https://namemc.com/profile/q7xkk" target="_blank" rel="noopener noreferrer">q7xkk.1</a></dd>
+ 
+                    <dt>Mail</dt>
+                    <dd><a href="mailto:q7xk@proton.me">q7xk@proton.me</a></dd>
+ 
+                    <dt>GitHub</dt>
+                    <dd><a href="https://github.com/q7xk" target="_blank" rel="noopener noreferrer">github.com/q7xk</a></dd>
+ 
+                    <dt>GitLab</dt>
+                    <dd><a href="https://gitlab.com/q7xk" target="_blank" rel="noopener noreferrer">gitlab.com/q7xk</a></dd>
+                </dl>
+            </div>
+            <a class="more" href="social.html">All links</a>
+        </section>
+ 
+        <footer class="site-foot">
+            <a href="https://github.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            </a>
+            <a href="https://gitlab.com/q7xk" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.9 2.6 15.9 0.5 9.6 4.1 1 7.6 7.7H16.4L19.9 1 23.5 9.6 21.4 15.9Z"/><path class="cut" d="M7.6 7.7 12 22.9 16.4 7.7"/></svg>
+            </a>
+        </footer>
+    </main>
+ 
     <script src="script.js" defer></script>
+    <script src="record.js" defer></script>
     <script src="terminal.js" defer></script>
+    <script src="https://keepandroidopen.org/banner.js?id=kao-banner"></script>
 </body>
 </html>
+ 
