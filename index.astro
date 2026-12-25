@@ -1,7 +1,63 @@
 ---
 import "./style.css";
+import "./projects.css";
+import "./social.css";
+import "./home.css";
 import "./terminal.css";
 import SiteFooter from "./SiteFooter.astro";
+
+interface Project {
+  name: string;
+  description: string;
+  tags: string[];
+  links: { label: string; href: string }[];
+}
+
+interface Social {
+  label: string;
+  value: string;
+  href?: string;
+}
+
+const projects: Project[] = [
+  {
+    name: "Q7 Chat",
+    description:
+      "A private messenger that runs entirely in the browser. No accounts, no server, and every message disappears after 72 hours.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "WebRTC"],
+    links: [
+      { label: "GitHub", href: "https://github.com/q7xk/q7-chat" },
+      { label: "Live", href: "https://ms-q7xk.vercel.app" },
+    ],
+  },
+  {
+    name: "Nexus Linux",
+    description:
+      "An independent open-source Linux distribution aiming for a modern, reliable and user-friendly desktop.",
+    tags: ["Linux", "C", "Rust", "Shell"],
+    links: [{ label: "GitHub", href: "https://github.com/Nexus-Linux-Official" }],
+  },
+];
+
+const principles = [
+  {
+    title: "Privacy by default",
+    text: "Software shouldn't need your data to work. Q7 Chat has no accounts, and its messages disappear after 72 hours.",
+  },
+  { title: "Open by default", text: "Code in the open, so more eyes can find the bugs." },
+  { title: "Curious on purpose", text: "Try the strange idea first, decide whether it's useful later." },
+];
+
+const socials: Social[] = [
+  { label: "YouTube", value: "@q7xkk", href: "https://www.youtube.com/@q7xkk" },
+  { label: "Instagram", value: "@q7xkx", href: "https://www.instagram.com/q7xkx/" },
+  { label: "Fluxer", value: "q7#9316" },
+  { label: "Element", value: "@q7xk:matrix.org", href: "https://matrix.to/#/@q7xk:matrix.org" },
+  { label: "Minecraft", value: "q7xkk.1", href: "https://namemc.com/profile/q7xkk" },
+  { label: "Mail", value: "q7xk@proton.me", href: "mailto:q7xk@proton.me" },
+  { label: "GitHub", value: "github.com/q7xk", href: "https://github.com/q7xk" },
+  { label: "GitLab", value: "gitlab.com/q7xk", href: "https://gitlab.com/q7xk" },
+];
 
 const title = "q7xk";
 ---
@@ -19,23 +75,14 @@ const title = "q7xk";
     />
     <link rel="icon" href="https://avatars.githubusercontent.com/u/292994106?v=4" />
   </head>
-  <body>
+  <body class="home">
     <canvas id="c"></canvas>
     <div class="veil"></div>
 
-    <div class="overlay">
-      <h1 class="name" data-text={title}>{title}</h1>
-      <p class="tagline">
-        somewhere between code and chaos,<br />
-        I build <span class="tooltip-trigger">open-source<span class="tooltip">Given enough eyeballs, all bugs are shallow.</span></span> things, explore new ideas,<br />
-        and believe privacy should be the default.
-      </p>
-      <p class="links">
-        <a href="https://q7xk.vercel.app/social.html" class="link">Social Links</a><span class="sep">·</span><a href="mailto:q7xk@proton.me" class="link">Email</a><span class="sep">·</span><a href="https://q7xk.vercel.app/projects.html" class="link">Projects</a>
-      </p>
-    </div>
+    <div class="record" data-record aria-hidden="true"></div>
 
     <div class="banners">
+      <div id="kao-banner"></div>
       <a
         class="banner"
         href="https://kde.org/fundraisers/yearend2026"
@@ -46,7 +93,88 @@ const title = "q7xk";
       </a>
     </div>
 
-    <SiteFooter fixed />
+    <main class="home-main">
+      <section class="hero">
+        <h1 class="name" data-text={title}>{title}</h1>
+        <p class="tagline">
+          somewhere between code and chaos,<br />
+          I build <span class="tooltip-trigger">open-source<span class="tooltip">Given enough eyeballs, all bugs are shallow.</span></span> things, explore new ideas,<br />
+          and believe privacy should be the default.
+        </p>
+        <p class="links">
+          <a href="#projects" class="link">Projects</a><span class="sep">·</span><a href="#elsewhere" class="link">Social Links</a><span class="sep">·</span><a href="mailto:q7xk@proton.me" class="link">Email</a>
+        </p>
+        <p class="scroll-hint">scroll to spin the record</p>
+      </section>
+
+      <section class="block" id="hello">
+        <h2 class="block-title">Hello</h2>
+        <p>I'm q7xk. I build open-source software, explore new ideas, and believe privacy should be the default. My code lives on GitHub and GitLab.</p>
+        <p class="note">The golden record is a nod to Voyager's, launched in 1977 with greetings in 55 languages, 90 minutes of music and 115 images from Earth. This page is my much smaller version.</p>
+      </section>
+
+      <section class="block" id="projects">
+        <h2 class="block-title">Projects</h2>
+        <div class="home-cards">
+          {projects.map((p) => (
+            <article class="card">
+              <h2>{p.name}</h2>
+              <p class="desc">{p.description}</p>
+              <ul class="tags">
+                {p.tags.map((t) => <li>{t}</li>)}
+              </ul>
+              <div class="card-links">
+                {p.links.map((l) => (
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+        <a class="more" href="/projects">All projects</a>
+      </section>
+
+      <section class="block" id="principles">
+        <h2 class="block-title">Principles</h2>
+        <ul class="principles">
+          {principles.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" id="elsewhere">
+        <h2 class="block-title">Find me elsewhere</h2>
+        <div class="social-card">
+          <dl class="socials">
+            {socials.map((s) => (
+              <>
+                <dt>{s.label}</dt>
+                <dd>
+                  {s.href ? (
+                    <a
+                      href={s.href}
+                      target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                    >
+                      {s.value}
+                    </a>
+                  ) : (
+                    s.value
+                  )}
+                </dd>
+              </>
+            ))}
+          </dl>
+        </div>
+        <a class="more" href="/social">All links</a>
+      </section>
+
+      <SiteFooter />
+    </main>
 
     <script>
       import { hexToRgb } from "./wave.ts";
@@ -113,6 +241,8 @@ const title = "q7xk";
         })();
       }
     </script>
+    <script src="./record.js"></script>
     <script src="./terminal.js"></script>
+    <script is:inline src="https://keepandroidopen.org/banner.js?id=kao-banner"></script>
   </body>
 </html>
